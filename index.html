@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-wrapper">
+    <header class="game-header">
+      <h1 class="game-title">Checkers</h1>
+    </header>
+
+    <main class="game-main">
+      <!-- Player 1 Panel (Red / Bottom) -->
+      <aside class="player-panel player-panel--1" id="panel-player1">
+        <div class="player-avatar">
+          <span class="piece piece--player1"></span>
+        </div>
+        <h2 class="player-name">Player 1</h2>
+        <div class="piece-count">
+          <span class="piece-count__label">Pieces</span>
+          <span class="piece-count__value" id="count-player1">12</span>
+        </div>
+        <div class="captured-count">
+          <span class="captured-count__label">Captured</span>
+          <span class="captured-count__value" id="captured-player1">0</span>
+        </div>
+      </aside>
+
+      <!-- Board Area -->
+      <div class="board-area">
+        <div class="status-bar" id="status-bar">
+          <span class="status-bar__turn-indicator" id="turn-indicator" data-player="1"></span>
+          <span class="status-bar__message" id="status-message">Player 1's Turn</span>
+        </div>
+
+        <div class="board-container">
+          <!-- Column labels (a–h) -->
+          <div class="board-labels board-labels--cols" aria-hidden="true">
+            <span></span><!-- offset for row label column -->
+            <span>a</span><span>b</span><span>c</span><span>d</span>
+            <span>e</span><span>f</span><span>g</span><span>h</span>
+          </div>
+
+          <div class="board-row-wrap">
+            <!-- Row labels (8–1, top to bottom) -->
+            <div class="board-labels board-labels--rows" aria-hidden="true">
+              <span>8</span><span>7</span><span>6</span><span>5</span>
+              <span>4</span><span>3</span><span>2</span><span>1</span>
+            </div>
+
+            <!--
+              Checkers Board: 8×8 grid.
+              data-row / data-col are 0-indexed (row 0 = top, row 7 = bottom).
+              Dark squares: (row + col) % 2 === 1  — these are the playable squares.
+              Player 2 (black) starts on rows 0–2 (dark squares).
+              Player 1 (red)   starts on rows 5–7 (dark squares).
+            -->
+            <div class="board" id="board" role="grid" aria-label="Checkers board">
+
+              <!-- ── Row 0 ────────────────────────────────────────────── -->
+              <div class="square square--light" data-row="0" data-col="0" role="gridcell"></div>
+              <div class="square square--dark"  data-row="0" data-col="1" role="gridcell">
+                <div class="piece piece--player2" data-player="2"></div>
+              </div>
+              <div class="square square--light" data-row="0" data-col="2" role="gridcell"></div>
+              <div class="square square--dark"  data-row="0" data-col="3" role="gridcell">
+                <div class="piece piece--player2" data-player="2"></div>
+              </div>
+              <div class="square square--light" data-row="0" data-col="4" role="gridcell"></div>
+              <div class="square square--dark"  data-row="0" data-col="5" role="gridcell">
+                <div class="piece piece--player2" data-player="2"></div>
+              </div>
+              <div class="square square--light" data-row="0" data-col="6" role="gridcell"></div>
+              <div class="square square--dark"  data-row="0" data-col="7" role="gridcell">
+                <div class="piece piece--player2" data-player="2"></div>
+              </div>
+
+              <!-- ── Row 1 ────────────────────────────────────────────── -->
+              <div class="square square--dark"  data-row="1" data-col="0" role="gridcell">
+                <div class="piece piece--player2" data-player="2"></div>
+              </div>
+              <div class="square square--light" data-row="1" data-col="1" role="gridcell"></div>
+              <div class="square square--dark"  data-row="1" data-col="2" role="gridcell">
+                <div class="piece piece--player2" data-player="2"></div>
+              </div>
+              <div class="square square--light" data-row="1" data-col="3" role="gridcell"></div>
+              <div class="square square--dark"  data-row="1" data-col="4" role="gridcell">
+                <div class="piece piece--player2" data-player="2"></div>
+              </div>
+              <div class="square square--light" data-row="1" data-col="5" role="gridcell"></div>
+              <div class="square square--dark"  data-row="1" data-col="6" role="gridcell">
+                <div class="piece piece--player2" data-player="2"></div>
+              </div>
+              <div class="square square--light" data-row="1" data-col="7" role="gridcell"></div>
+
+              <!-- ── Row 2 ────────────────────────────────────────────── -->
+              <div class="square square--light" data-row="2" data-col="0" role="gridcell"></div>
+              <div class="square square--dark"  data-row="2" data-col="1" role="gridcell">
+                <div class="piece piece--player2" data-player="2"></div>
+              </div>
+              <div class="square square--light" data-row="2" data-col="2" role="gridcell"></div>
+              <div class="square square--dark"  data-row="2" data-col="3" role="gridcell">
+                <div class="piece piece--player2" data-player="2"></div>
+              </div>
+              <div class="square square--light" data-row="2" data-col="4" role="gridcell"></div>
+              <div class="square square--dark"  data-row="2" data-col="5" role="gridcell">
+                <div class="piece piece--player2" data-player="2"></div>
+              </div>
+              <div class="square square--light" data-row="2" data-col="6" role="gridcell"></div>
+              <div class="square square--dark"  data-row="2" data-col="7" role="gridcell">
+                <div class="piece piece--player2" data-player="2"></div>
+              </div>
+
+              <!-- ── Row 3 (empty) ──────────────────────────────────── -->
+              <div class="square square--dark"  data-row="3" data-col="0" role="gridcell"></div>
+              <div class="square square--light" data-row="3" data-col="1" role="gridcell"></div>
+              <div class="square square--dark"  data-row="3" data-col="2" role="gridcell"></div>
+              <div class="square square--light" data-row="3" data-col="3" role="gridcell"></div>
+              <div class="square square--dark"  data-row="3" data-col="4" role="gridcell"></div>
+              <div class="square square--light" data-row="3" data-col="5" role="gridcell"></div>
+              <div class="square square--dark"  data-row="3" data-col="6" role="gridcell"></div>
+              <div class="square square--light" data-row="3" data-col="7" role="gridcell"></div>
+
+              <!-- ── Row 4 (empty) ──────────────────────────────────── -->
+              <div class="square square--light" data-row="4" data-col="0" role="gridcell"></div>
+              <div class="square square--dark"  data-row="4" data-col="1" role="gridcell"></div>
+              <div class="square square--light" data-row="4" data-col="2" role="gridcell"></div>
+              <div class="square square--dark"  data-row="4" data-col="3" role="gridcell"></div>
+              <div class="square square--light" data-row="4" data-col="4" role="gridcell"></div>
+              <div class="square square--dark"  data-row="4" data-col="5" role="gridcell"></div>
+              <div class="square square--light" data-row="4" data-col="6" role="gridcell"></div>
+              <div class="square square--dark"  data-row="4" data-col="7" role="gridcell"></div>
+
+              <!-- ── Row 5 ────────────────────────────────────────────── -->
+              <div class="square square--dark"  data-row="5" data-col="0" role="gridcell">
+                <div class="piece piece--player1" data-player="1"></div>
+              </div>
+              <div class="square square--light" data-row="5" data-col="1" role="gridcell"></div>
+              <div class="square square--dark"  data-row="5" data-col="2" role="gridcell">
+                <div class="piece piece--player1" data-player="1"></div>
+              </div>
+              <div class="square square--light" data-row="5" data-col="3" role="gridcell"></div>
+              <div class="square square--dark"  data-row="5" data-col="4" role="gridcell">
+                <div class="piece piece--player1" data-player="1"></div>
+              </div>
+              <div class="square square--light" data-row="5" data-col="5" role="gridcell"></div>
+              <div class="square square--dark"  data-row="5" data-col="6" role="gridcell">
+                <div class="piece piece--player1" data-player="1"></div>
+              </div>
+              <div class="square square--light" data-row="5" data-col="7" role="gridcell"></div>
+
+              <!-- ── Row 6 ────────────────────────────────────────────── -->
+              <div class="square square--light" data-row="6" data-col="0" role="gridcell"></div>
+              <div class="square square--dark"  data-row="6" data-col="1" role="gridcell">
+                <div class="piece piece--player1" data-player="1"></div>
+              </div>
+              <div class="square square--light" data-row="6" data-col="2" role="gridcell"></div>
+              <div class="square square--dark"  data-row="6" data-col="3" role="gridcell">
+                <div class="piece piece--player1" data-player="1"></div>
+              </div>
+              <div class="square square--light" data-row="6" data-col="4" role="gridcell"></div>
+              <div class="square square--dark"  data-row="6" data-col="5" role="gridcell">
+                <div class="piece piece--player1" data-player="1"></div>
+              </div>
+              <div class="square square--light" data-row="6" data-col="6" role="gridcell"></div>
+              <div class="square square--dark"  data-row="6" data-col="7" role="gridcell">
+                <div class="piece piece--player1" data-player="1"></div>
+              </div>
+
+              <!-- ── Row 7 ────────────────────────────────────────────── -->
+              <div class="square square--dark"  data-row="7" data-col="0" role="gridcell">
+                <div class="piece piece--player1" data-player="1"></div>
+              </div>
+              <div class="square square--light" data-row="7" data-col="1" role="gridcell"></div>
+              <div class="square square--dark"  data-row="7" data-col="2" role="gridcell">
+                <div class="piece piece--player1" data-player="1"></div>
+              </div>
+              <div class="square square--light" data-row="7" data-col="3" role="gridcell"></div>
+              <div class="square square--dark"  data-row="7" data-col="4" role="gridcell">
+                <div class="piece piece--player1" data-player="1"></div>
+              </div>
+              <div class="square square--light" data-row="7" data-col="5" role="gridcell"></div>
+              <div class="square square--dark"  data-row="7" data-col="6" role="gridcell">
+                <div class="piece piece--player1" data-player="1"></div>
+              </div>
+              <div class="square square--light" data-row="7" data-col="7" role="gridcell"></div>
+
+            </div><!-- /.board -->
+          </div><!-- /.board-row-wrap -->
+        </div><!-- /.board-container -->
+
+        <div class="game-controls">
+          <button class="btn btn--primary" id="btn-new-game" type="button">New Game</button>
+        </div>
+      </div><!-- /.board-area -->
+
+      <!-- Player 2 Panel (Black / Top) -->
+      <aside class="player-panel player-panel--2" id="panel-player2">
+        <div class="player-avatar">
+          <span class="piece piece--player2"></span>
+        </div>
+        <h2 class="player-name">Player 2</h2>
+        <div class="piece-count">
+          <span class="piece-count__label">Pieces</span>
+          <span class="piece-count__value" id="count-player2">12</span>
+        </div>
+        <div class="captured-count">
+          <span class="captured-count__label">Captured</span>
+          <span class="captured-count__value" id="captured-player2">0</span>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Win / Draw overlay -->
+    <div class="overlay" id="overlay" hidden>
+      <div class="overlay__dialog" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <h2 class="overlay__title" id="overlay-title">Game Over</h2>
+        <p class="overlay__message" id="overlay-message">Player 1 wins!</p>
+        <button class="btn btn--primary" id="btn-play-again" type="button">Play Again</button>
+      </div>
+    </div>
+  </div><!-- /.game-wrapper -->
+
+  <script src="game.js"></script>
+</body>
+</html>
