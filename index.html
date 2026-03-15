@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkers</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <h1>Checkers</h1>
+
+    <div id="status-bar">
+      <div id="turn-indicator">
+        <span class="color-dot" id="turn-dot"></span>
+        <span id="turn-text">Red's Turn</span>
+      </div>
+      <div id="score">
+        <span id="red-count">Red: 12</span>
+        <span id="black-count">Black: 12</span>
+      </div>
+    </div>
+
+    <div id="board-container">
+      <div id="board"></div>
+    </div>
+
+    <button id="reset-btn">Reset Game</button>
+  </div>
+
+  <!-- Win overlay -->
+  <div id="win-overlay" class="hidden">
+    <div id="win-modal">
+      <h2 id="win-message"></h2>
+      <p id="win-reason"></p>
+      <button id="play-again-btn">Play Again</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
